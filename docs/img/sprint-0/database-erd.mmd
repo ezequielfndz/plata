@@ -1,0 +1,38 @@
+erDiagram
+    AUTH_USERS ||--o{ ACCOUNTS : "tiene"
+    AUTH_USERS ||--o{ CATEGORIES : "tiene"
+    AUTH_USERS ||--o{ TRANSACTIONS : "registra"
+    ACCOUNTS ||--o{ TRANSACTIONS : "origen"
+    CATEGORIES ||--o{ TRANSACTIONS : "clasifica"
+
+    AUTH_USERS {
+        uuid id PK
+        text email
+    }
+    ACCOUNTS {
+        uuid id PK
+        uuid user_id FK
+        text name
+        text type "cash, bank, card"
+        text currency "ARS por defecto"
+        timestamptz created_at
+    }
+    CATEGORIES {
+        uuid id PK
+        uuid user_id FK
+        text name
+        text kind "expense, income"
+        timestamptz created_at
+    }
+    TRANSACTIONS {
+        uuid id PK
+        uuid user_id FK
+        uuid account_id FK
+        uuid category_id FK
+        text type "expense, income"
+        bigint amount_cents "entero positivo"
+        date occurred_on
+        text note
+        timestamptz created_at
+        timestamptz updated_at
+    }
